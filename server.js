@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const db = require('./config/db');
-const studentRoutes = require('./routes/studentRoutes'); // ✅ correct import
+const studentRoutes = require('./routes/studentRoutes'); 
 
 const app = express();
 app.use(express.json());
@@ -19,3 +19,10 @@ app.use('/api', studentRoutes); // ✅ use router
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🚀 Server running at http://localhost:${PORT}`));
+
+
+
+// after app.use(express.json());
+const courseRoutes = require('./routes/courseRoutes');
+app.use('/api', courseRoutes);
+
